@@ -20,7 +20,6 @@ def is_valid(grid, row, col, num):
     # Check if the number is not in the current row and column
     for x in range(9):
         if (((grid[row][x] == num and col != x) or (grid[x][col] == num and row != x)) and num != 0):
-            print(f"test {row} {col} {num} {x}")
             return False
 
     # Check if the number is not in the current 3x3 box
@@ -40,15 +39,39 @@ def is_valid_sudoku(grid):
                 return False
     return True
 
+def solve_naked_singles(grid):
+    # Flag any changes
+    changed = False
+    # Iterate through each cell in the grid
+    for row in range(9):
+        for col in range(9):
+            # If the cell is empty (0), check for possible numbers
+            if grid[row][col] == 0:
+                possible_numbers = []
+                for num in range(1, 10):
+                    if is_valid(grid, row, col, num):
+                        possible_numbers.append(num)
+                # If there's only one possible number, fill it in
+                if len(possible_numbers) == 1:
+                    grid[row][col] = possible_numbers[0]
+                    changed = True
+    return changed
+
 # Storage for the Sudoku grid
 matrix = [[0 for _ in range(9)] for _ in range(9)]
 
 # Populate the Sudoku grid with some initial values (0 represents empty cells)
-matrix[0][0] = 9
-matrix[6][5] = 2
-matrix[3][5] = 3
-matrix[1][0] = 2
-matrix[1][3] = 5
+matrix = [
+    [5, 3, 0, 0, 7, 0, 0, 0, 0],
+    [6, 0, 0, 1, 9, 5, 0, 0, 0],
+    [0, 9, 8, 0, 0, 0, 0, 6, 0],
+    [8, 0, 0, 0, 6, 0, 0, 0, 3],
+    [4, 0, 0, 8, 0, 3, 0, 0, 1],
+    [7, 0, 0, 0, 2, 0, 0, 0, 6],
+    [0, 6, 0, 0, 0, 0, 2, 8, 0],
+    [0, 0, 0, 4, 1, 9, 0, 0, 5],
+    [0, 0, 0, 0, 8, 0, 0, 7, 9]
+]
 
 print("Initial Sudoku Grid:")
 # Print the initial Sudoku grid
@@ -58,3 +81,25 @@ if is_valid_sudoku(matrix):
     print("\nThe initial Sudoku grid is valid.")
 else:
     print("\nThe initial Sudoku grid is not valid.")
+
+foundTile = True
+numberOfTilesFound = 0
+
+while (foundTile):
+    foundTile = solve_naked_singles(matrix)
+    if foundTile:
+        numberOfTilesFound += 1
+
+print("\nSudoku Grid after solving naked singles:")
+print_grid(matrix)
+if is_valid_sudoku(matrix):
+    print("\nThe updated Sudoku grid is valid.")
+else:
+    print("\nThe updated Sudoku grid is not valid.")
+print(f"\nNumber of tiles filled using naked singles: {numberOfTilesFound}")
+
+
+
+# Things to determine what a tile number is
+# Fill in tiles that have only one possible number
+# Does not contain the number in the same row, column, or 3x3 box
