@@ -11,25 +11,29 @@ import random
 
 def generate_maze(width, height):
     # Initialize the maze with walls
-    maze = [[' ' for _ in range(width * 5 + 1)] for _ in range(height * 3 + 1)]
+    maze = [[' ' for _ in range(width * 4 + 1)] for _ in range(height * 2 + 1)]
 
     # Create the outer walls
-    for i in range(height * 3 + 1):
-        for j in range(width * 5 + 1):
-            if i % 3 == 0:
-                if j % 5 == 0:
+    for i in range(height * 2 + 1):
+        for j in range(width * 4 + 1):
+            if i == height * 2 - 1 and j == width * 4 - 2:
+                maze[i][j] = 'E'
+            if i == 1 and j == 2:
+                maze[i][j] = 'S'
+
+            if i % 2 == 0:
+                if j % 4 == 0:
                     maze[i][j] = '+'
                 else:
                     maze[i][j] = '-'
-            elif j % 5 == 0:
+            elif j % 4 == 0:
                 maze[i][j] = '|'
-    
-
     return maze
 
 print("Generated Maze:")
 for row in generate_maze(7, 7):
     print(''.join(row))
+
 # Implement DFS and BFS maze-solving algorithms.
 # Compare how different algorithms perform.
 # Measure path length, execution time, and explored nodes.
