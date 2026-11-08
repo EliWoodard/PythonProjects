@@ -16,6 +16,11 @@ def generate_maze(width, height):
     # Create the outer walls
     for i in range(height * 2 + 1):
         for j in range(width * 4 + 1):
+            if j % 4 == 0:
+                temp = random.choice(['-', ' '])
+            elif i % 2 == 0:
+                tempSide = random.choice(['|', ' '])
+
             if i == height * 2 - 1 and j == width * 4 - 2:
                 maze[i][j] = 'E'
             if i == 1 and j == 2:
@@ -25,9 +30,15 @@ def generate_maze(width, height):
                 if j % 4 == 0:
                     maze[i][j] = '+'
                 else:
-                    maze[i][j] = '-'
+                    if i == height * 2 or i == 0:
+                        maze[i][j] = '-'
+                    else:
+                        maze[i][j] = temp
             elif j % 4 == 0:
-                maze[i][j] = '|'
+                if j == width * 4 or j == 0:
+                    maze[i][j] = '|'
+                else:
+                    maze[i][j] = tempSide
     return maze
 
 print("Generated Maze:")
